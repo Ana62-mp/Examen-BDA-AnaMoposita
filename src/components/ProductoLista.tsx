@@ -1,3 +1,4 @@
+import { PRODUCTOS_POR_PAGINA } from '../services/productoService'
 import type { ProductoConId } from '../types/Producto'
 import { IconCaja, IconCerrar, IconEditar, IconEliminar, IconFiltro, IconOrden } from './Iconos'
 import './ProductoLista.css'
@@ -9,6 +10,10 @@ interface Props {
   idEditando: string | null
   filtroActivo: boolean
   onAlternarFiltro: () => void
+  pagina: number
+  hayMas: boolean
+  onSiguiente: () => void
+  onAnterior: () => void
   onEditar: (producto: ProductoConId) => void
   onEliminar: (producto: ProductoConId) => void
 }
@@ -27,7 +32,7 @@ const claseStock = (stock: number) => {
   return 'stock stock--ok'
 }
 
-function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, onAlternarFiltro, onEditar, onEliminar }: Props) {
+function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, onAlternarFiltro, pagina, hayMas, onSiguiente, onAnterior, onEditar, onEliminar }: Props) {
   return (
     <section className="lista-card" aria-labelledby="lista-titulo">
       <header className="lista-card__encabezado">
@@ -146,6 +151,23 @@ function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, o
           </table>
         </div>
       )}
+
+      <nav className="lista-card__paginacion" aria-label="Paginación de productos">
+        <button type="button" className="btn btn--secundario" onClick={onAnterior} disabled={pagina === 1 || cargando}>
+          ← Anterior
+        </button>
+        <span className="lista-card__pagina">
+          Página {pagina}
+          {!cargando && !error && productos.length > 0 && (
+            <small>
+              Mostrando {(pagina - 1) * PRODUCTOS_POR_PAGINA + 1} al {(pagina - 1) * PRODUCTOS_POR_PAGINA + productos.length}
+            </small>
+          )}
+        </span>
+        <button type="button" className="btn btn--principal" onClick={onSiguiente} disabled={!hayMas || cargando}>
+          Siguiente →
+        </button>
+      </nav>
     </section>
   )
 }

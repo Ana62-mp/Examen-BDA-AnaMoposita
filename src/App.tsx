@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { QueryDocumentSnapshot } from 'firebase/firestore'
 import ProductoForm from './components/ProductoForm'
 import { IconCaja } from './components/Iconos'
 import ProductoLista from './components/ProductoLista'
@@ -16,12 +17,24 @@ function App() {
   const [mensaje, setMensaje] = useState<Mensaje | null>(null)
 
   const [filtroActivo, setFiltroActivo] = useState(false)
+  const [cursores, setCursores] = useState<(QueryDocumentSnapshot | null)[]>([null])
+  const [ultimoDocumento, setUltimoDocumento] = useState<QueryDocumentSnapshot | null>(null)
+  const [hayMas, setHayMas] = useState(false)
+
+  const pagina = cursores.length
+  const cursorActual = cursores[cursores.length - 1]
 
   useEffect(() => {
     const cancelarSuscripcion = escucharProductos(
       filtroActivo,
-      (lista) => {
-        setProductos(lista)
+      cursorActual,
+      (resultado) => {
+        if (resultado.productos.length === 0) {
+          setCursores((anteriores) => (anteriores.length > 1 ? anteriores.slice(0, -1) : anteriores))
+        }
+        setProductos(resultado.productos)
+        setUltimoDocumento(resultado.ultimoDocumento)
+        setHayMas(resultado.hayMas)
         setErrorLista('')
         setCargando(false)
       },
@@ -36,12 +49,23 @@ function App() {
     )
 
     return () => cancelarSuscripcion()
-  }, [filtroActivo])
+  }, [filtroActivo, cursorActual])
 
   const alternarFiltro = () => {
     setCargando(true)
     setErrorLista('')
+    setCursores([null])
     setFiltroActivo((valor) => !valor)
+  }
+
+  const irSiguiente = () => {
+    setCargando(true)
+    setCursores([...cursores, ultimoDocumento])
+  }
+
+  const irAnterior = () => {
+    setCargando(true)
+    setCursores(cursores.slice(0, -1))
   }
 
   const handleExito = (texto: string) => {
@@ -98,6 +122,10 @@ function App() {
             idEditando={productoEditar?.id ?? null}
             filtroActivo={filtroActivo}
             onAlternarFiltro={alternarFiltro}
+            pagina={pagina}
+            hayMas={hayMas}
+            onSiguiente={irSiguiente}
+            onAnterior={irAnterior}
             onEditar={(producto) => {
               setMensaje(null)
               setProductoEditar(producto)
