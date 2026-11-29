@@ -24,6 +24,18 @@
   font-weight: 600;
 }
 
+.lista-card__filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.lista-card__filtro-info {
+  font-size: 0.85rem;
+}
+
 .lista-card__mensaje {
   padding: 1rem 0;
 }

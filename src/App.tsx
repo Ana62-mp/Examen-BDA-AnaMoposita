@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import ProductoForm from './components/ProductoForm'
 import ProductoLista from './components/ProductoLista'
-import { eliminarProducto, obtenerProductos } from './services/productoService'
+import { eliminarProducto, obtenerProductos, obtenerProductosTecnologiaConStock } from './services/productoService'
 import type { ProductoConId } from './types/Producto'
 import './App.css'
 
@@ -15,21 +15,33 @@ function App() {
   const [mensaje, setMensaje] = useState<Mensaje | null>(null)
 
   const [recarga, setRecarga] = useState(0)
+  const [filtroActivo, setFiltroActivo] = useState(false)
 
   useEffect(() => {
-    obtenerProductos()
+    const consulta = filtroActivo ? obtenerProductosTecnologiaConStock() : obtenerProductos()
+    consulta
       .then((lista) => {
         setProductos(lista)
         setErrorLista('')
       })
       .catch((error) => {
         console.error('Error al cargar los productos: ', error)
-        setErrorLista('No se pudieron cargar los productos.')
+        setErrorLista(
+          filtroActivo
+            ? 'No se pudo aplicar el filtro. Si Firestore pide un índice compuesto, créalo desde el enlace que aparece en la consola del navegador.'
+            : 'No se pudieron cargar los productos.'
+        )
       })
       .finally(() => setCargando(false))
-  }, [recarga])
+  }, [recarga, filtroActivo])
 
   const cargarProductos = () => setRecarga((valor) => valor + 1)
+
+  const alternarFiltro = () => {
+    setCargando(true)
+    setErrorLista('')
+    setFiltroActivo((valor) => !valor)
+  }
 
   const handleExito = (texto: string) => {
     setMensaje({ tipo: 'exito', texto })
@@ -80,6 +92,8 @@ function App() {
         cargando={cargando}
         error={errorLista}
         idEditando={productoEditar?.id ?? null}
+        filtroActivo={filtroActivo}
+        onAlternarFiltro={alternarFiltro}
         onEditar={(producto) => {
           setMensaje(null)
           setProductoEditar(producto)

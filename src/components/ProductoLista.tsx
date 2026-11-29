@@ -6,11 +6,13 @@ interface Props {
   cargando: boolean
   error: string
   idEditando: string | null
+  filtroActivo: boolean
+  onAlternarFiltro: () => void
   onEditar: (producto: ProductoConId) => void
   onEliminar: (producto: ProductoConId) => void
 }
 
-function ProductoLista({ productos, cargando, error, idEditando, onEditar, onEliminar }: Props) {
+function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, onAlternarFiltro, onEditar, onEliminar }: Props) {
   return (
     <section className="lista-card" aria-labelledby="lista-titulo">
       <header className="lista-card__encabezado">
@@ -22,12 +24,33 @@ function ProductoLista({ productos, cargando, error, idEditando, onEditar, onEli
         )}
       </header>
 
+      <div className="lista-card__filtro">
+        <button
+          type="button"
+          className={filtroActivo ? 'btn btn--principal' : 'btn btn--secundario'}
+          aria-pressed={filtroActivo}
+          onClick={onAlternarFiltro}
+          disabled={cargando}
+        >
+          {filtroActivo ? 'Quitar filtro' : 'Tecnología con stock disponible'}
+        </button>
+        {filtroActivo && (
+          <span className="lista-card__filtro-info">
+            Mostrando solo Tecnología con stock mayor a 0, ordenado por stock ascendente.
+          </span>
+        )}
+      </div>
+
       {cargando && <p className="lista-card__mensaje" role="status">Cargando productos…</p>}
 
       {error && <p className="lista-card__mensaje lista-card__mensaje--error" role="alert">{error}</p>}
 
       {!cargando && !error && productos.length === 0 && (
-        <p className="lista-card__mensaje">Aún no hay productos registrados.</p>
+        <p className="lista-card__mensaje">
+          {filtroActivo
+            ? 'No hay productos de Tecnología con stock disponible.'
+            : 'Aún no hay productos registrados.'}
+        </p>
       )}
 
       {!cargando && !error && productos.length > 0 && (
