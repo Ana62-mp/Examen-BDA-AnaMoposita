@@ -1,0 +1,12 @@
+export type Producto = {
+  nombre: string;
+  categoria: string;
+  precio: number;
+  stock: number;
+  proveedor?: {
+    nombre: string;
+    ciudad: string;
+  };
+};
+
+export type ProductoConId = Producto & { id: string };
