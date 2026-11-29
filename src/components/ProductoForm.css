@@ -18,6 +18,15 @@
   gap: 1rem;
 }
 
+.form__campo--proveedor {
+  grid-column: span 2;
+}
+
+.form-card--edicion {
+  border-color: var(--azul-600);
+  box-shadow: 0 6px 20px rgb(29 78 216 / 18%);
+}
+
 .form__campo {
   display: flex;
   flex-direction: column;
@@ -97,6 +106,10 @@
 @media (max-width: 760px) {
   .form {
     grid-template-columns: 1fr;
+  }
+
+  .form__campo--proveedor {
+    grid-column: auto;
   }
 
   .btn {

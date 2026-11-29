@@ -1,20 +1,33 @@
 import { useState, type SyntheticEvent } from 'react'
-import { crearProducto } from '../services/productoService'
-import { categorias } from '../types/Producto'
+import { actualizarProducto, crearProducto } from '../services/productoService'
+import { categorias, type ProductoConId } from '../types/Producto'
 import './ProductoForm.css'
 
 interface Props {
+  productoEditar: ProductoConId | null
   onExito: (mensaje: string) => void
   onError: (mensaje: string) => void
+  onCancelar: () => void
 }
 
-function ProductoForm({ onExito, onError }: Props) {
-  const [nombre, setNombre] = useState("")
-  const [categoria, setCategoria] = useState("")
-  const [precio, setPrecio] = useState("")
-  const [stock, setStock] = useState("")
+function ProductoForm({ productoEditar, onExito, onError, onCancelar }: Props) {
+  const [nombre, setNombre] = useState(productoEditar?.nombre ?? "")
+  const [categoria, setCategoria] = useState(productoEditar?.categoria ?? "")
+  const [precio, setPrecio] = useState(productoEditar ? String(productoEditar.precio) : "")
+  const [stock, setStock] = useState(productoEditar ? String(productoEditar.stock) : "")
+  const [proveedorNombre, setProveedorNombre] = useState(productoEditar?.proveedor?.nombre ?? "")
+  const [proveedorCiudad, setProveedorCiudad] = useState(productoEditar?.proveedor?.ciudad ?? "")
   const [errorForm, setErrorForm] = useState("")
   const [guardando, setGuardando] = useState(false)
+
+  const limpiar = () => {
+    setNombre('')
+    setCategoria('')
+    setPrecio('')
+    setStock('')
+    setProveedorNombre('')
+    setProveedorCiudad('')
+  }
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
     e.preventDefault()
@@ -40,20 +53,34 @@ function ProductoForm({ onExito, onError }: Props) {
       return
     }
 
+    const nombreProveedor = proveedorNombre.trim()
+    const ciudadProveedor = proveedorCiudad.trim()
+    if ((nombreProveedor === '') !== (ciudadProveedor === '')) {
+      setErrorForm('Para registrar el proveedor completa su nombre y su ciudad.')
+      return
+    }
+
+    const producto = {
+      nombre: nombre.trim(),
+      categoria: categoria.trim(),
+      precio: precioNum,
+      stock: stockNum,
+      ...(nombreProveedor !== '' && {
+        proveedor: { nombre: nombreProveedor, ciudad: ciudadProveedor },
+      }),
+    }
+
     setErrorForm('')
     setGuardando(true)
     try {
-      await crearProducto({
-        nombre: nombre.trim(),
-        categoria: categoria.trim(),
-        precio: precioNum,
-        stock: stockNum,
-      })
-      setNombre('')
-      setCategoria('')
-      setPrecio('')
-      setStock('')
-      onExito('Producto guardado correctamente.')
+      if (productoEditar) {
+        await actualizarProducto(productoEditar.id, producto)
+        onExito('Producto actualizado correctamente.')
+      } else {
+        await crearProducto(producto)
+        limpiar()
+        onExito('Producto guardado correctamente.')
+      }
     } catch (error) {
       console.error('Ocurrió un error al guardar el producto: ', error)
       onError('No se pudo guardar el producto. Inténtalo de nuevo.')
@@ -63,8 +90,8 @@ function ProductoForm({ onExito, onError }: Props) {
   }
 
   return (
-    <section className="form-card">
-      <h2>Nuevo producto</h2>
+    <section className={productoEditar ? 'form-card form-card--edicion' : 'form-card'}>
+      <h2>{productoEditar ? 'Editar producto' : 'Nuevo producto'}</h2>
       <form onSubmit={handleSubmit} className="form">
         <label className="form__campo">
           Nombre
@@ -105,12 +132,36 @@ function ProductoForm({ onExito, onError }: Props) {
           />
         </label>
 
+        <label className="form__campo form__campo--proveedor">
+          Proveedor (opcional)
+          <input
+            type="text"
+            onChange={(e) => setProveedorNombre(e.target.value)}
+            value={proveedorNombre}
+            placeholder="Ej. Distribuidora ABC"
+          />
+        </label>
+        <label className="form__campo form__campo--proveedor">
+          Ciudad del proveedor
+          <input
+            type="text"
+            onChange={(e) => setProveedorCiudad(e.target.value)}
+            value={proveedorCiudad}
+            placeholder="Ej. Quito"
+          />
+        </label>
+
         {errorForm && <p className="form__error" role="alert">{errorForm}</p>}
 
         <div className="form__botones">
           <button type="submit" className="btn btn--principal" disabled={guardando}>
-            {guardando ? 'Guardando…' : 'Guardar producto'}
+            {guardando ? 'Guardando…' : productoEditar ? 'Actualizar producto' : 'Guardar producto'}
           </button>
+          {productoEditar && (
+            <button type="button" className="btn btn--secundario" onClick={onCancelar} disabled={guardando}>
+              Cancelar edición
+            </button>
+          )}
         </div>
       </form>
     </section>

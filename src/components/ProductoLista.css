@@ -1,0 +1,104 @@
+.lista-card {
+  padding: 1.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgb(16 24 40 / 6%);
+  text-align: left;
+}
+
+.lista-card__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.lista-card__contador {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--azul-50);
+  color: var(--azul-700);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lista-card__mensaje {
+  padding: 1rem 0;
+}
+
+.lista-card__mensaje--error {
+  color: #b91c1c;
+}
+
+.lista-card__tabla-contenedor {
+  overflow-x: auto;
+}
+
+.lista-card__tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lista-card__tabla th,
+.lista-card__tabla td {
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+.lista-card__tabla th {
+  color: var(--texto-fuerte);
+  font-size: 0.85rem;
+}
+
+.fila--editando {
+  background: var(--azul-50);
+}
+
+.lista-card__acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn--chico {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn--peligro {
+  background: #fff;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.btn--peligro:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+@media (max-width: 760px) {
+  .lista-card__tabla thead {
+    display: none;
+  }
+
+  .lista-card__tabla tr {
+    display: block;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .lista-card__tabla td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: none;
+    padding: 0.3rem 0.2rem;
+  }
+
+  .lista-card__tabla td::before {
+    content: attr(data-etiqueta);
+    color: var(--texto-fuerte);
+    font-weight: 600;
+  }
+}

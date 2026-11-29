@@ -1,8 +1,32 @@
-import { addDoc, collection } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, deleteField, doc, getDocs, updateDoc } from 'firebase/firestore';
 import db from '../firebase';
-import type { Producto } from '../types/Producto';
+import type { Producto, ProductoConId } from '../types/Producto';
 
 export const crearProducto = async (producto: Producto) => {
   const docRef = await addDoc(collection(db, "productos"), producto);
   return docRef;
+}
+
+export const obtenerProductos = async (): Promise<ProductoConId[]> => {
+  const snapshot = await getDocs(collection(db, "productos"));
+  return snapshot.docs.map((docSnap) => ({
+    id: docSnap.id,
+    ...docSnap.data()
+  })) as ProductoConId[];
+}
+
+export const actualizarProducto = async (id: string, producto: Producto) => {
+  const docRef = doc(db, "productos", id);
+  await updateDoc(docRef, {
+    nombre: producto.nombre,
+    categoria: producto.categoria,
+    precio: producto.precio,
+    stock: producto.stock,
+    proveedor: producto.proveedor ?? deleteField(),
+  });
+}
+
+export const eliminarProducto = async (id: string) => {
+  const docRef = doc(db, "productos", id);
+  await deleteDoc(docRef);
 }
