@@ -1,3 +1,5 @@
+export const categorias = ["Tecnología", "Hogar", "Oficina", "Ropa", "Alimentos"];
+
 export type Producto = {
   nombre: string;
   categoria: string;

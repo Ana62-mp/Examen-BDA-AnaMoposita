@@ -27,7 +27,8 @@
   font-weight: 600;
 }
 
-.form__campo input {
+.form__campo input,
+.form__campo select {
   padding: 0.75rem 0.9rem;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
@@ -38,7 +39,8 @@
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.form__campo input:focus {
+.form__campo input:focus,
+.form__campo select:focus {
   outline: none;
   border-color: var(--azul-600);
   box-shadow: 0 0 0 3px rgb(29 78 216 / 20%);

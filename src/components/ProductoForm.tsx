@@ -1,5 +1,6 @@
 import { useState, type SyntheticEvent } from 'react'
 import { crearProducto } from '../services/productoService'
+import { categorias } from '../types/Producto'
 import './ProductoForm.css'
 
 interface Props {
@@ -27,7 +28,7 @@ function ProductoForm({ onExito, onError }: Props) {
       return
     }
     if (categoria.trim() === '') {
-      setErrorForm('La categoría no puede estar vacía.')
+      setErrorForm('Debes seleccionar una categoría.')
       return
     }
     if (precio.trim() === '' || isNaN(precioNum) || precioNum < 0) {
@@ -76,12 +77,12 @@ function ProductoForm({ onExito, onError }: Props) {
         </label>
         <label className="form__campo">
           Categoría
-          <input
-            type="text"
-            onChange={(e) => setCategoria(e.target.value)}
-            value={categoria}
-            placeholder="Ej. Tecnología"
-          />
+          <select onChange={(e) => setCategoria(e.target.value)} value={categoria}>
+            <option value="">Selecciona una categoría</option>
+            {categorias.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
         </label>
         <label className="form__campo">
           Precio (USD $)
