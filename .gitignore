@@ -12,14 +12,3 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
-
-CLAUDE.md
-.claude
-.claude/
-AGENTS.md
-GEMINI.md
-.cursor
-.cursorrules
-.github/copilot-instructions.md
-.aider*
-.windsurf
