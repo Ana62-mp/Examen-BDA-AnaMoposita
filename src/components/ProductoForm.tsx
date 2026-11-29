@@ -1,6 +1,7 @@
 import { useState, type SyntheticEvent } from 'react'
 import { actualizarProducto, crearProducto } from '../services/productoService'
 import { categorias, type ProductoConId } from '../types/Producto'
+import { IconCaja, IconGuardar } from './Iconos'
 import './ProductoForm.css'
 
 interface Props {
@@ -91,7 +92,10 @@ function ProductoForm({ productoEditar, onExito, onError, onCancelar }: Props) {
 
   return (
     <section className={productoEditar ? 'form-card form-card--edicion' : 'form-card'}>
-      <h2>{productoEditar ? 'Editar producto' : 'Nuevo producto'}</h2>
+      <div className="form-card__titulo">
+        <IconCaja size={26} />
+        <h2>{productoEditar ? 'Editar producto' : 'Registrar producto'}</h2>
+      </div>
       <form onSubmit={handleSubmit} className="form">
         <label className="form__campo">
           Nombre
@@ -111,7 +115,7 @@ function ProductoForm({ productoEditar, onExito, onError, onCancelar }: Props) {
             ))}
           </select>
         </label>
-        <label className="form__campo">
+        <label className="form__campo form__campo--mitad">
           Precio (USD $)
           <input
             type="number"
@@ -121,7 +125,7 @@ function ProductoForm({ productoEditar, onExito, onError, onCancelar }: Props) {
             placeholder="0.00"
           />
         </label>
-        <label className="form__campo">
+        <label className="form__campo form__campo--mitad">
           Stock
           <input
             type="number"
@@ -132,7 +136,7 @@ function ProductoForm({ productoEditar, onExito, onError, onCancelar }: Props) {
           />
         </label>
 
-        <label className="form__campo form__campo--proveedor">
+        <label className="form__campo">
           Proveedor (opcional)
           <input
             type="text"
@@ -141,7 +145,7 @@ function ProductoForm({ productoEditar, onExito, onError, onCancelar }: Props) {
             placeholder="Ej. Distribuidora ABC"
           />
         </label>
-        <label className="form__campo form__campo--proveedor">
+        <label className="form__campo">
           Ciudad del proveedor
           <input
             type="text"
@@ -155,6 +159,7 @@ function ProductoForm({ productoEditar, onExito, onError, onCancelar }: Props) {
 
         <div className="form__botones">
           <button type="submit" className="btn btn--principal" disabled={guardando}>
+            <IconGuardar />
             {guardando ? 'Guardando…' : productoEditar ? 'Actualizar producto' : 'Guardar producto'}
           </button>
           {productoEditar && (

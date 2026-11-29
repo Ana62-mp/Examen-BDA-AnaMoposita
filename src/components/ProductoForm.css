@@ -1,49 +1,58 @@
 .form-card {
   padding: 1.5rem;
-  margin-bottom: 2rem;
   border: 1px solid var(--borde);
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff;
-  box-shadow: 0 6px 20px rgb(16 24 40 / 6%);
+  box-shadow: 0 8px 24px rgb(16 24 40 / 7%);
   text-align: left;
 }
 
-.form-card h2 {
-  margin: 0 0 1rem;
+.form-card__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+  color: var(--turquesa-700);
+}
+
+.form-card__titulo h2 {
+  font-size: 1.3rem;
+}
+
+.form-card--edicion {
+  border-color: var(--turquesa-600);
+  box-shadow: 0 8px 24px rgb(13 148 136 / 20%);
 }
 
 .form {
   display: grid;
-  grid-template-columns: 2fr 1.5fr 1fr 1fr;
-  gap: 1rem;
-}
-
-.form__campo--proveedor {
-  grid-column: span 2;
-}
-
-.form-card--edicion {
-  border-color: var(--azul-600);
-  box-shadow: 0 6px 20px rgb(29 78 216 / 18%);
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
 }
 
 .form__campo {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  color: var(--texto);
-  font-size: 0.85rem;
+  gap: 0.35rem;
+  grid-column: 1 / -1;
+  color: var(--texto-fuerte);
+  font-size: 0.9rem;
   font-weight: 600;
+}
+
+.form__campo--mitad {
+  grid-column: auto;
 }
 
 .form__campo input,
 .form__campo select {
-  padding: 0.75rem 0.9rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
   border: 1px solid #cbd5e1;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
   color: var(--texto-fuerte);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-family: inherit;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -51,27 +60,32 @@
 .form__campo input:focus,
 .form__campo select:focus {
   outline: none;
-  border-color: var(--azul-600);
-  box-shadow: 0 0 0 3px rgb(29 78 216 / 20%);
+  border-color: var(--turquesa-600);
+  box-shadow: 0 0 0 3px rgb(13 148 136 / 20%);
 }
 
 .form__error {
   grid-column: 1 / -1;
-  color: #b91c1c;
+  color: var(--rojo-700);
   font-size: 0.9rem;
 }
 
 .form__botones {
   grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
 }
 
 .btn {
-  padding: 0.7rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 0.95rem;
   font-weight: 600;
   font-family: inherit;
@@ -85,34 +99,20 @@
 }
 
 .btn--principal {
-  background: var(--azul-600);
+  background: var(--turquesa-600);
   color: #fff;
 }
 
 .btn--principal:hover:not(:disabled) {
-  background: var(--azul-700);
+  background: var(--turquesa-700);
 }
 
 .btn--secundario {
   background: #fff;
   border-color: #cbd5e1;
-  color: var(--texto);
+  color: var(--texto-fuerte);
 }
 
 .btn--secundario:hover:not(:disabled) {
   background: #f1f5f9;
-}
-
-@media (max-width: 760px) {
-  .form {
-    grid-template-columns: 1fr;
-  }
-
-  .form__campo--proveedor {
-    grid-column: auto;
-  }
-
-  .btn {
-    width: 100%;
-  }
 }

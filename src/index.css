@@ -1,13 +1,24 @@
 :root {
-  --azul-900: #0b2a5b;
-  --azul-700: #12408f;
+  --turquesa-900: #0b5f5a;
+  --turquesa-700: #0f766e;
+  --turquesa-600: #0d9488;
+  --turquesa-100: #ccfbf1;
+  --turquesa-50: #f0fdfa;
   --azul-600: #1d4ed8;
-  --azul-50: #eef4ff;
+  --azul-50: #eff6ff;
+  --violeta-50: #f3efff;
+  --violeta-700: #5b3fc4;
+  --ambar-100: #fef3c7;
+  --ambar-700: #92400e;
+  --verde-100: #dcfce7;
+  --verde-700: #166534;
+  --rojo-100: #fee2e2;
+  --rojo-700: #b91c1c;
 
   --texto-fuerte: #0f172a;
   --texto: #475569;
   --borde: #e2e8f0;
-  --fondo: #f5f8fd;
+  --fondo: #f3f8fa;
 
   --fuente: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
 
@@ -27,7 +38,8 @@
 
 body {
   margin: 0;
-  background: var(--fondo);
+  background: linear-gradient(180deg, #eaf7f6 0%, var(--fondo) 280px);
+  background-attachment: fixed;
 }
 
 #root {

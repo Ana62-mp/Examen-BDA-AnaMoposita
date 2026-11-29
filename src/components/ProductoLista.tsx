@@ -1,4 +1,5 @@
 import type { ProductoConId } from '../types/Producto'
+import { IconCaja, IconCerrar, IconEditar, IconEliminar, IconFiltro, IconOrden } from './Iconos'
 import './ProductoLista.css'
 
 interface Props {
@@ -12,11 +13,28 @@ interface Props {
   onEliminar: (producto: ProductoConId) => void
 }
 
+const emojisCategoria: Record<string, string> = {
+  'Tecnología': '💻',
+  'Hogar': '🏠',
+  'Oficina': '🗂️',
+  'Ropa': '👕',
+  'Alimentos': '🛒',
+}
+
+const claseStock = (stock: number) => {
+  if (stock === 0) return 'stock stock--agotado'
+  if (stock <= 5) return 'stock stock--bajo'
+  return 'stock stock--ok'
+}
+
 function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, onAlternarFiltro, onEditar, onEliminar }: Props) {
   return (
     <section className="lista-card" aria-labelledby="lista-titulo">
       <header className="lista-card__encabezado">
-        <h2 id="lista-titulo">Productos</h2>
+        <div className="lista-card__titulo">
+          <IconCaja size={26} />
+          <h2 id="lista-titulo">Listado de productos</h2>
+        </div>
         {!cargando && !error && (
           <span className="lista-card__contador">
             {productos.length} {productos.length === 1 ? 'producto' : 'productos'}
@@ -25,19 +43,36 @@ function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, o
       </header>
 
       <div className="lista-card__filtro">
-        <button
-          type="button"
-          className={filtroActivo ? 'btn btn--principal' : 'btn btn--secundario'}
-          aria-pressed={filtroActivo}
-          onClick={onAlternarFiltro}
-          disabled={cargando}
-        >
-          {filtroActivo ? 'Quitar filtro' : 'Tecnología con stock disponible'}
-        </button>
-        {filtroActivo && (
-          <span className="lista-card__filtro-info">
-            Mostrando solo Tecnología con stock mayor a 0, ordenado por stock ascendente.
-          </span>
+        {filtroActivo ? (
+          <>
+            <button
+              type="button"
+              className="chip chip--filtro"
+              aria-pressed="true"
+              onClick={onAlternarFiltro}
+              disabled={cargando}
+            >
+              <IconFiltro />
+              Tecnología con stock &gt; 0
+              <IconCerrar />
+              <span className="visualmente-oculto">Quitar filtro</span>
+            </button>
+            <span className="chip chip--orden">
+              <IconOrden />
+              Ordenado por stock ascendente
+            </span>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="chip chip--inactivo"
+            aria-pressed="false"
+            onClick={onAlternarFiltro}
+            disabled={cargando}
+          >
+            <IconFiltro />
+            Tecnología con stock disponible
+          </button>
         )}
       </div>
 
@@ -69,10 +104,21 @@ function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, o
             <tbody>
               {productos.map((producto) => (
                 <tr key={producto.id} className={producto.id === idEditando ? 'fila--editando' : ''}>
-                  <td data-etiqueta="Nombre">{producto.nombre}</td>
-                  <td data-etiqueta="Categoría">{producto.categoria}</td>
+                  <td data-etiqueta="Nombre">
+                    <span className="producto-nombre">
+                      <span className="producto-icono" aria-hidden="true">
+                        {emojisCategoria[producto.categoria] ?? '📦'}
+                      </span>
+                      {producto.nombre}
+                    </span>
+                  </td>
+                  <td data-etiqueta="Categoría">
+                    <span className="etiqueta-categoria">{producto.categoria}</span>
+                  </td>
                   <td data-etiqueta="Precio">${producto.precio.toFixed(2)}</td>
-                  <td data-etiqueta="Stock">{producto.stock}</td>
+                  <td data-etiqueta="Stock">
+                    <span className={claseStock(producto.stock)}>{producto.stock}</span>
+                  </td>
                   <td data-etiqueta="Proveedor">
                     {producto.proveedor
                       ? `${producto.proveedor.nombre} (${producto.proveedor.ciudad})`
@@ -80,11 +126,11 @@ function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, o
                   </td>
                   <td data-etiqueta="Acciones">
                     <div className="lista-card__acciones">
-                      <button type="button" className="btn btn--secundario btn--chico" onClick={() => onEditar(producto)}>
-                        Editar
+                      <button type="button" className="btn-accion btn-accion--editar" onClick={() => onEditar(producto)}>
+                        <IconEditar /> Editar
                       </button>
-                      <button type="button" className="btn btn--peligro btn--chico" onClick={() => onEliminar(producto)}>
-                        Eliminar
+                      <button type="button" className="btn-accion btn-accion--eliminar" onClick={() => onEliminar(producto)}>
+                        <IconEliminar /> Eliminar
                       </button>
                     </div>
                   </td>

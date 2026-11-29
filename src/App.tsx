@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ProductoForm from './components/ProductoForm'
+import { IconCaja } from './components/Iconos'
 import ProductoLista from './components/ProductoLista'
 import { eliminarProducto, obtenerProductos, obtenerProductosTecnologiaConStock } from './services/productoService'
 import type { ProductoConId } from './types/Producto'
@@ -67,41 +68,48 @@ function App() {
   }
 
   return (
-    <div className="app">
-      <header className="app__encabezado">
-        <h1>MiniStock</h1>
-        <p>Sistema de inventario con Cloud Firestore</p>
+    <>
+      <header className="barra">
+        <div className="barra__contenido">
+          <span className="barra__logo"><IconCaja size={36} /></span>
+          <h1>MiniStock</h1>
+          <p>Sistema de inventario con Cloud Firestore</p>
+        </div>
       </header>
 
-      {mensaje && (
-        <p className={`app__mensaje app__mensaje--${mensaje.tipo}`} role="status">
-          {mensaje.texto}
-        </p>
-      )}
+      <div className="app">
+        {mensaje && (
+          <p className={`app__mensaje app__mensaje--${mensaje.tipo}`} role="status">
+            {mensaje.texto}
+          </p>
+        )}
 
-      <ProductoForm
-        key={productoEditar?.id ?? 'nuevo'}
-        productoEditar={productoEditar}
-        onExito={handleExito}
-        onError={handleError}
-        onCancelar={() => setProductoEditar(null)}
-      />
+        <div className="app__contenido">
+          <ProductoForm
+            key={productoEditar?.id ?? 'nuevo'}
+            productoEditar={productoEditar}
+            onExito={handleExito}
+            onError={handleError}
+            onCancelar={() => setProductoEditar(null)}
+          />
 
-      <ProductoLista
-        productos={productos}
-        cargando={cargando}
-        error={errorLista}
-        idEditando={productoEditar?.id ?? null}
-        filtroActivo={filtroActivo}
-        onAlternarFiltro={alternarFiltro}
-        onEditar={(producto) => {
-          setMensaje(null)
-          setProductoEditar(producto)
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }}
-        onEliminar={handleEliminar}
-      />
-    </div>
+          <ProductoLista
+            productos={productos}
+            cargando={cargando}
+            error={errorLista}
+            idEditando={productoEditar?.id ?? null}
+            filtroActivo={filtroActivo}
+            onAlternarFiltro={alternarFiltro}
+            onEditar={(producto) => {
+              setMensaje(null)
+              setProductoEditar(producto)
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }}
+            onEliminar={handleEliminar}
+          />
+        </div>
+      </div>
+    </>
   )
 }
 

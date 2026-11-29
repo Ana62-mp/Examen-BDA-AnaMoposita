@@ -1,9 +1,9 @@
 .lista-card {
   padding: 1.5rem;
   border: 1px solid var(--borde);
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff;
-  box-shadow: 0 6px 20px rgb(16 24 40 / 6%);
+  box-shadow: 0 8px 24px rgb(16 24 40 / 7%);
   text-align: left;
 }
 
@@ -13,13 +13,26 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.lista-card__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--turquesa-700);
+}
+
+.lista-card__titulo h2 {
+  font-size: 1.3rem;
 }
 
 .lista-card__contador {
-  padding: 0.25rem 0.75rem;
+  padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  background: var(--azul-50);
-  color: var(--azul-700);
+  background: var(--turquesa-50);
+  color: var(--turquesa-700);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -29,11 +42,57 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
 }
 
-.lista-card__filtro-info {
-  font-size: 0.85rem;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+button.chip {
+  cursor: pointer;
+}
+
+button.chip:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chip--filtro {
+  background: var(--turquesa-100);
+  color: var(--turquesa-900);
+}
+
+.chip--orden {
+  background: var(--violeta-50);
+  color: var(--violeta-700);
+}
+
+.chip--inactivo {
+  background: #fff;
+  border-color: #cbd5e1;
+  color: var(--texto-fuerte);
+}
+
+.chip--inactivo:hover:not(:disabled) {
+  background: var(--turquesa-50);
+  border-color: var(--turquesa-600);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .lista-card__mensaje {
@@ -41,7 +100,7 @@
 }
 
 .lista-card__mensaje--error {
-  color: #b91c1c;
+  color: var(--rojo-700);
 }
 
 .lista-card__tabla-contenedor {
@@ -55,18 +114,81 @@
 
 .lista-card__tabla th,
 .lista-card__tabla td {
-  padding: 0.75rem 0.6rem;
+  padding: 0.7rem 0.6rem;
   border-bottom: 1px solid var(--borde);
   text-align: left;
+  vertical-align: middle;
 }
 
 .lista-card__tabla th {
+  background: #eef3f6;
   color: var(--texto-fuerte);
   font-size: 0.85rem;
 }
 
+.lista-card__tabla th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.lista-card__tabla th:last-child {
+  border-top-right-radius: 12px;
+}
+
 .fila--editando {
+  background: var(--turquesa-50);
+}
+
+.producto-nombre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--texto-fuerte);
+  font-weight: 600;
+}
+
+.producto-icono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: var(--azul-50);
+  font-size: 1.1rem;
+}
+
+.etiqueta-categoria {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--turquesa-100);
+  color: var(--turquesa-900);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stock {
+  display: inline-block;
+  min-width: 2.2rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.stock--ok {
+  background: var(--verde-100);
+  color: var(--verde-700);
+}
+
+.stock--bajo {
+  background: var(--ambar-100);
+  color: var(--ambar-700);
+}
+
+.stock--agotado {
+  background: var(--rojo-100);
+  color: var(--rojo-700);
 }
 
 .lista-card__acciones {
@@ -74,19 +196,37 @@
   gap: 0.5rem;
 }
 
-.btn--chico {
-  padding: 0.4rem 0.8rem;
-  font-size: 0.85rem;
-}
-
-.btn--peligro {
+.btn-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid;
+  border-radius: 8px;
   background: #fff;
-  border-color: #fca5a5;
-  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.btn--peligro:hover:not(:disabled) {
-  background: #fee2e2;
+.btn-accion--editar {
+  border-color: #93c5fd;
+  background: var(--azul-50);
+  color: var(--azul-600);
+}
+
+.btn-accion--editar:hover {
+  background: #dbeafe;
+}
+
+.btn-accion--eliminar {
+  border-color: #fca5a5;
+  background: #fff5f5;
+  color: var(--rojo-700);
+}
+
+.btn-accion--eliminar:hover {
+  background: var(--rojo-100);
 }
 
 @media (max-width: 760px) {
@@ -103,6 +243,7 @@
   .lista-card__tabla td {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 1rem;
     border-bottom: none;
     padding: 0.3rem 0.2rem;
