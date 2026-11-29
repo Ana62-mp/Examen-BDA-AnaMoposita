@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import ProductoForm from './components/ProductoForm'
 import { IconCaja } from './components/Iconos'
 import ProductoLista from './components/ProductoLista'
-import { eliminarProducto, obtenerProductos, obtenerProductosTecnologiaConStock } from './services/productoService'
+import { eliminarProducto, escucharProductos } from './services/productoService'
 import type { ProductoConId } from './types/Producto'
 import './App.css'
 
@@ -15,28 +15,28 @@ function App() {
   const [productoEditar, setProductoEditar] = useState<ProductoConId | null>(null)
   const [mensaje, setMensaje] = useState<Mensaje | null>(null)
 
-  const [recarga, setRecarga] = useState(0)
   const [filtroActivo, setFiltroActivo] = useState(false)
 
   useEffect(() => {
-    const consulta = filtroActivo ? obtenerProductosTecnologiaConStock() : obtenerProductos()
-    consulta
-      .then((lista) => {
+    const cancelarSuscripcion = escucharProductos(
+      filtroActivo,
+      (lista) => {
         setProductos(lista)
         setErrorLista('')
-      })
-      .catch((error) => {
-        console.error('Error al cargar los productos: ', error)
+        setCargando(false)
+      },
+      () => {
         setErrorLista(
           filtroActivo
             ? 'No se pudo aplicar el filtro. Si Firestore pide un índice compuesto, créalo desde el enlace que aparece en la consola del navegador.'
             : 'No se pudieron cargar los productos.'
         )
-      })
-      .finally(() => setCargando(false))
-  }, [recarga, filtroActivo])
+        setCargando(false)
+      }
+    )
 
-  const cargarProductos = () => setRecarga((valor) => valor + 1)
+    return () => cancelarSuscripcion()
+  }, [filtroActivo])
 
   const alternarFiltro = () => {
     setCargando(true)
@@ -47,7 +47,6 @@ function App() {
   const handleExito = (texto: string) => {
     setMensaje({ tipo: 'exito', texto })
     setProductoEditar(null)
-    cargarProductos()
   }
 
   const handleError = (texto: string) => {
@@ -60,7 +59,6 @@ function App() {
       await eliminarProducto(producto.id)
       if (productoEditar?.id === producto.id) setProductoEditar(null)
       setMensaje({ tipo: 'exito', texto: 'Producto eliminado correctamente.' })
-      cargarProductos()
     } catch (error) {
       console.error('Error al eliminar el producto: ', error)
       setMensaje({ tipo: 'error', texto: 'No se pudo eliminar el producto.' })

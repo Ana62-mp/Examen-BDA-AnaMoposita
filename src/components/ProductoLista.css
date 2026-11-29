@@ -28,6 +28,33 @@
   font-size: 1.3rem;
 }
 
+.lista-card__estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.tiempo-real {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--verde-100);
+  color: var(--verde-700);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tiempo-real__punto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
 .lista-card__contador {
   padding: 0.3rem 0.8rem;
   border-radius: 999px;

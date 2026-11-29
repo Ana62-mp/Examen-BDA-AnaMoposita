@@ -35,11 +35,17 @@ function ProductoLista({ productos, cargando, error, idEditando, filtroActivo, o
           <IconCaja size={26} />
           <h2 id="lista-titulo">Listado de productos</h2>
         </div>
-        {!cargando && !error && (
-          <span className="lista-card__contador">
-            {productos.length} {productos.length === 1 ? 'producto' : 'productos'}
+        <div className="lista-card__estado">
+          {!cargando && !error && (
+            <span className="lista-card__contador">
+              {productos.length} {productos.length === 1 ? 'producto' : 'productos'}
+            </span>
+          )}
+          <span className="tiempo-real">
+            <span className="tiempo-real__punto" aria-hidden="true" />
+            Actualización en tiempo real
           </span>
-        )}
+        </div>
       </header>
 
       <div className="lista-card__filtro">
